@@ -22,3 +22,5 @@ asg-workers-max-vcpu-count: 4
 asg-workers-min-memory-mib: 2048
 asg-workers-max-memory-mib: 4096
 domain: "sovereign-stack.org" #Must be registered with Route53 before running the script.
+cluster: "dev-dr.k8s.com" #API endpoint for self-healing K8S cluster.
+cidr: "192.168.10.0/24" #K8S Pod CIDR to avoid overlaps with VPC.

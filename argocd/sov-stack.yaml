@@ -1,0 +1,15 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: sov-stack
+  namespace: argocd
+spec:
+  project: sov-stack
+  source:
+    repoURL: git@github.com:fidsamurai/sovereign-stack.git
+    targetRevision: HEAD
+    path: argocd
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  

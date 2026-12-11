@@ -16,8 +16,14 @@ EOF
 ${jump_pem}
 EOF 
     echo "Control Plane not installed"
-    ssh jump "echo "$IP" | tee -a ~/sovereign-stack/ansible/cplane.yml"
-    ssh jump "ansible-playbook -i cplane.yml main.yml -e @CPLANE.yml -t cplane --become"
+    Init=$(ssh jump "ls ~/cplane-bootstrap")
+    if [[ -z $Init ]]; then
+      bootstrap="false"
+    else
+      bootstrap="true"
+    fi
+    ssh jump "echo "$IP" | tee -a /tmp/$IP-cplane.yml"
+    ssh jump "ansible-playbook -i /tmp/$IP-cplane.yml main.yml -e cluster="${cluster}" -e cidr="${cidr}" -e bootstrap=$bootstrap -t cplane --become"
     token_created=$(ssh jump "cat ~/token.txt")
     if [[ -z $token_created ]]; then
       echo "Token not created"

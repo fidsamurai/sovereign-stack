@@ -34,6 +34,8 @@ type Config struct {
 	ASG_Workers_Min_Memory_MiB int    `yaml:"asg-workers-min-memory-mib" module:"asg"`
 	ASG_Workers_Max_Memory_MiB int    `yaml:"asg-workers-max-memory-mib" module:"asg"`
 	Domain                     string `yaml:"domain" module:"asg"`
+	Cluster					   string `yaml:"cluster" module:"asg"`
+	Cidr                       string `yaml: "cidr" module:"asg"`
 }
 
 func CheckCommands() error {

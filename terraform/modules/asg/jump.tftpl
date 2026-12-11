@@ -9,6 +9,7 @@ sudo apt install software-properties-common
 sudo add-apt-repository --yes --update ppa:ansible/ansible
 DEBIAN_FRONTEND=noninteractive sudo apt install ansible git jose -y
 ansible-galaxy collection install community.aws
+ansible-galaxy collection install kubernetes.core.helm
 
 cd /home/ubuntu
 git clone https://github.com/fidsamurai/sovereign-stack.git --branch main --depth 1

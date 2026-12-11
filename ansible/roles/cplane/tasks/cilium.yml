@@ -1,0 +1,12 @@
+---
+tasks:
+- name: Cilium Install block
+  block: 
+    - name: helm install cilium version {{ cilium_version }}
+      kubernetes.core.helm:
+        name: cilium
+        chart_ref: "oci://quay.io/cilium/charts/cilium"
+        chart_version: {{ cilium_version }}
+        release_namespace: kube-system
+        values_files:
+        - cplaneTemplates/cilium_values
